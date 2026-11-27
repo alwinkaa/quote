@@ -1,0 +1,247 @@
+/* Reset & Mobile Safety Setup */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* App Shell Grid */
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+/* Header */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #000000;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.app-title {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.top-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.pill-btn {
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 1px solid #333333;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pill-btn.primary {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+/* Live Preview Stage */
+.preview-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: #050505;
+}
+
+/* Card Aspect Ratios */
+.quote-card {
+    background: #000000;
+    border: 1px solid #222222;
+    border-radius: 16px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+    transition: all 0.2s ease;
+}
+
+.quote-card.aspect-story {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 9 / 16;
+}
+
+.quote-card.aspect-square {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1 / 1;
+}
+
+.watermark {
+    position: absolute;
+    top: 20px;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    opacity: 0.3;
+}
+
+.quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.author-text {
+    margin-top: 18px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+}
+
+/* Bottom Controls Sheet */
+.controls-sheet {
+    background: #0a0a0a;
+    border-top: 1px solid #1a1a1a;
+    padding: 12px 16px;
+}
+
+.tab-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #1a1a1a;
+    padding-bottom: 8px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #666666;
+    padding: 8px 0;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+textarea,
+input[type="text"] {
+    background: #141414;
+    border: 1px solid #262626;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    width: 100%;
+    user-select: text;
+}
+
+textarea:focus,
+input[type="text"]:focus {
+    outline: none;
+    border-color: #555555;
+}
+
+/* Horizontal Scroll for Font Chips */
+.font-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.font-chips::-webkit-scrollbar {
+    display: none;
+}
+
+.chip {
+    background: #141414;
+    color: #888888;
+    border: 1px solid #262626;
+    border-radius: 16px;
+    padding: 8px 16px;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.chip.active {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+.control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #aaaaaa;
+}
+
+.control-row input[type="range"] {
+    width: 60%;
+    accent-color: #ffffff;
+}
+
+.align-group {
+    display: flex;
+    gap: 4px;
+}
+
+.align-btn {
+    background: #141414;
+    border: 1px solid #262626;
+    color: #888888;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.align-btn.active {
+    background: #ffffff;
+    color: #000000;
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Quote Maker</title>
+
+    <!-- Google Fonts (12 Selected Styles) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Cinzel:wght@600&family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Courier+Prime:ital,wght@0,400;0,700&family=Inter:wght@400;600;800&family=Montserrat:wght@400;700;900&family=Oswald:wght@500;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,400&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <h1 class="app-title">Quote Maker</h1>
+            <div class="top-actions">
+                <button id="ratioBtn" class="pill-btn">9:16 Story</button>
+                <button id="exportBtn" class="pill-btn primary">Share / Save</button>
+            </div>
+        </header>
+
+        <!-- Preview Canvas Area -->
+        <main class="preview-stage">
+            <div id="quoteCard" class="quote-card aspect-story">
+                <div class="watermark">QUOTE MAKER</div>
+                <div id="quoteDisplay" class="quote-text">Small consistent steps beat occasional bursts of effort.</div>
+                <div id="authorDisplay" class="author-text">— Anonymous</div>
+            </div>
+        </main>
+
+        <!-- Bottom Controls Sheet -->
+        <footer class="controls-sheet">
+
+            <!-- Tab Buttons -->
+            <nav class="tab-bar">
+                <button class="tab-btn active" data-tab="text-panel">Text</button>
+                <button class="tab-btn" data-tab="font-panel">Fonts (12)</button>
+                <button class="tab-btn" data-tab="style-panel">Style</button>
+            </nav>
+
+            <!-- Panel 1: Text Inputs -->
+            <div id="text-panel" class="panel active">
+                <textarea id="quoteInput" placeholder="Enter quote text..."
+                    rows="2">Small consistent steps beat occasional bursts of effort.</textarea>
+                <input id="authorInput" type="text" placeholder="Author name..." value="— Anonymous" />
+            </div>
+
+            <!-- Panel 2: 12 Font Selection Chips -->
+            <div id="font-panel" class="panel">
+                <div class="font-chips">
+                    <button class="chip active" data-font="'Playfair Display', serif">Playfair</button>
+                    <button class="chip" data-font="'Inter', sans-serif">Inter</button>
+                    <button class="chip" data-font="'Courier Prime', monospace">Courier</button>
+                    <button class="chip" data-font="'Bebas Neue', display">Bebas</button>
+                    <button class="chip" data-font="'Caveat', cursive">Caveat</button>
+                    <button class="chip" data-font="'Cinzel', serif">Cinzel</button>
+                    <button class="chip" data-font="'Montserrat', sans-serif">Montserrat</button>
+                    <button class="chip" data-font="'Pacifico', cursive">Pacifico</button>
+                    <button class="chip" data-font="'Oswald', sans-serif">Oswald</button>
+                    <button class="chip" data-font="'Cormorant Garamond', serif">Cormorant</button>
+                    <button class="chip" data-font="'Space Mono', monospace">Space Mono</button>
+                    <button class="chip" data-font="'Syne', sans-serif">Syne</button>
+                </div>
+            </div>
+
+            <!-- Panel 3: Typography Sliders -->
+            <div id="style-panel" class="panel">
+                <div class="control-row">
+                    <label for="sizeSlider">Text Size</label>
+                    <input id="sizeSlider" type="range" min="18" max="44" value="28" />
+                </div>
+
+                <div class="control-row">
+                    <label for="spacingSlider">Letter Spacing</label>
+                    <input id="spacingSlider" type="range" min="0" max="6" value="1" step="0.5" />
+                </div>
+
+                <div class="control-row">
+                    <label>Alignment</label>
+                    <div class="align-group">
+                        <button class="align-btn active" data-align="center">Center</button>
+                        <button class="align-btn" data-align="left">Left</button>
+                        <button class="align-btn" data-align="right">Right</button>
+                    </div>
+                </div>
+            </div>
+
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
